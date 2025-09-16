@@ -1,8 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PokemonService } from '../../pokemon.service';
-import { FormArray, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { getPokemonColor } from '../../pokemon.model';
+import { Form, FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { getPokemonColor, POKEMON_RULES } from '../../pokemon.model';
+
 
 
 @Component({
@@ -19,7 +20,12 @@ export class PokemonEdit {
 
 
   readonly form = new FormGroup({
-    name: new FormControl(this.pokemon().name),
+    name: new FormControl(this.pokemon().name, [
+      Validators.required, 
+      Validators.minLength(POKEMON_RULES.MIN_NAME),
+      Validators.maxLength(POKEMON_RULES.MAX_NAME),
+      Validators.pattern(POKEMON_RULES.NAME_PATTERN)
+    ]),
     life: new FormControl(this.pokemon().life),
     damage: new FormControl(this.pokemon().damage),
     types: new FormArray(
@@ -30,6 +36,24 @@ export class PokemonEdit {
 
   get pokemonTypeList(): FormArray {
     return this.form.get('types') as FormArray;
+  }
+
+  get pokemonName(): FormControl {
+    return this.form.get('name') as FormControl;
+  }
+
+  get pokemonLife(): FormControl {
+    return this.form.get('life') as FormControl;
+  }
+
+  incrementLife(){
+    const newValue = this.pokemonLife.value + 1;
+    this.pokemonLife.setValue(newValue);
+  }
+
+    decrementLife(){
+    const newValue = this.pokemonLife.value - 1;
+    this.pokemonLife.setValue(newValue);
   }
 
   isPokemonTypeSelected(type: string): boolean {
