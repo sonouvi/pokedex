@@ -1,0 +1,30 @@
+export interface Pokemon {
+  id: number;
+  name: string;
+  picture: string;
+  life: number;
+  damage: number;
+  types: [string, string?, string?];
+  created: Date;
+}
+
+export function getPokemonColor(type: string): string {
+      switch (type) {
+      case 'Feu':
+        return '#EF5350';
+      case 'Eau':
+        return '#42A5F5';
+      case 'Plante':
+        return '#66BB6A';
+      case 'Electrik':
+        return '#F4FF81';
+      case 'Insecte':
+        return '#8D6E63';
+      case 'Vol':
+        return '#90CAF9';
+      case 'Fée':
+        return '#F8BBD0';
+      default:
+        return '#303030';  
+    }
+}
