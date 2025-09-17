@@ -9,7 +9,9 @@ import { RouterLink } from '@angular/router';
   selector: 'app-pokemon-list',
   imports: [DatePipe, PokemonBorder, RouterLink],
   templateUrl: './pokemon-list.html',
-  styles: ``
+  styles: `
+  .pokemon-card { cursor: pointer; }
+`,
 })
 export class PokemonList {
   readonly #pokemonService = inject(PokemonService);
@@ -18,26 +20,14 @@ export class PokemonList {
 
   readonly searchTerm = signal('');
 
-  readonly pokemonListFiltered = computed(()=>{
+  readonly pokemonListFiltered = computed(() => {
     const searchTerm = this.searchTerm();
     const pokemonList = this.pokemonList();
 
-    return pokemonList.filter(pokemon => pokemon.name.toLowerCase().includes(searchTerm.toLowerCase().trim()));
-  })
-
-  incrementLife(pokemon: Pokemon) {
-    const index = this.pokemonList().findIndex(p => p.id === pokemon.id);
-    if (index !== -1) {
-      pokemon.life++;
-    }
-  }
-
-  decrementLife(pokemon: Pokemon) {
-    const index = this.pokemonList().findIndex(p => p.id === pokemon.id);
-    if (index !== -1) {
-      pokemon.life--;
-    }
-  }
+    return pokemonList.filter((pokemon) =>
+      pokemon.name.toLowerCase().includes(searchTerm.toLowerCase().trim())
+    );
+  });
 
   size(pokemon: Pokemon) {
     if (pokemon.life <= 15) {

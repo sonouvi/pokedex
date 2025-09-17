@@ -21,7 +21,7 @@
       <div class="row">
         @for (pokemon of pokemonListFiltered(); track pokemon.id) {
           <div class="col-md-4">
-            <div class="card mb-3" appPokemonBorder [pokemonType]="pokemon.types[0]">
+            <div class="card mb-3 pokemon-card" appPokemonBorder [pokemonType]="pokemon.types[0]" [routerLink]="['/pokemon', pokemon.id]">
               <div class="row g-0">
                 <div class="col-md-4 d-flex align-items-center justify-content-center bd-light">
                   <img class="img-fluid rounded-start" [src]="pokemon.picture" alt="pokemon.name" />
@@ -32,13 +32,7 @@
                     <h6 class="card-subtitle mb-2 text-body-secondary">Taille: {{ size(pokemon) }}</h6>
                     <p class="card-text">{{pokemon.created | date:'dd/MM/yyyy'}}</p>
                     <p class="card-text">Point de vie: {{ pokemon.life }}</p>
-                    <div class="btn-group btn-group-sm" role="group">
-                      <button class="btn btn-outline-secondary" (click)="decrementLife(pokemon)" [disabled]="pokemon.life <= 10">-</button>
-                      <button class="btn btn-outline-secondary" (click)="incrementLife(pokemon)" [disabled]="pokemon.life >= 30">+</button>
-                    </div>
-                    <p class="card-text">
-                        <a class="text small text-muted" [routerLink]="['/pokemon', pokemon.id]">Voir</a>
-                    </p>
+                    <p class="card-text fw-bold">Dégâts: {{ pokemon.damage }}</p>
                   </div>
                 </div>
               </div>

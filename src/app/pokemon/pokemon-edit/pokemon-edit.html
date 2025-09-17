@@ -51,7 +51,7 @@
                   <th scope="row">Points de vie</th>
                   <td>
                     <div class="input-group">
-                      <button class="btn btn-outline-secondary" (click)="decrementLife()" [disabled]="pokemonLife.invalid">
+                      <button class="btn btn-outline-secondary" (click)="decrementLife()" [disabled]="pokemonLife.value <= POKEMON_RULES.MIN_LIFE">
                         -
                       </button>
                       <input
@@ -60,7 +60,7 @@
                         [value]="pokemon().life"
                         formControlName="life"
                       />
-                      <button class="btn btn-outline-secondary" (click)="incrementLife()" [disabled]="pokemonLife.value ">
+                      <button class="btn btn-outline-secondary" (click)="incrementLife()" [disabled]="pokemonLife.value >= POKEMON_RULES.MAX_LIFE">
                         +
                       </button>
                     </div>
@@ -70,7 +70,7 @@
                   <th scope="row">Dégâts</th>
                   <td>
                     <div class="input-group">
-                      <button class="btn btn-outline-secondary" disabled>
+                      <button class="btn btn-outline-secondary" (click)="decrementDamage()" [disabled]="pokemonDamage.value <= POKEMON_RULES.MIN_DAMAGE">
                         -
                       </button>
                       <input
@@ -79,7 +79,7 @@
                         [value]="pokemon().damage"
                         formControlName="damage"
                       />
-                      <button class="btn btn-outline-secondary" disabled>
+                      <button class="btn btn-outline-secondary" (click)="incrementDamage()" [disabled]="pokemonDamage.value >= POKEMON_RULES.MAX_DAMAGE">
                         +
                       </button>
                     </div>
@@ -99,8 +99,14 @@
                       {{ type.value }} <span class="badge" [style.color]="getChipTextColor(type.value)">x</span>
                     </button>
                     }
+                    @if(pokemonTypeList.hasError('required')){
+                    <p class="text-danger">Veuillez sélectionner au moins un type pour un pokemon.</p>
+                    }
+                    
+                    @if(pokemonTypeList.hasError('maxlength')){
+                    <p class="text-danger">Veuillez sélectionner au maximum {{pokemonTypeList.getError('maxlength').requiredLength}} types.</p>
+                    }
                     <div class="row mt-3">
-
                       @for(type of pokemonService.getPokemonTypeList(); track type) {
                       <div class="col-md-4">
                         <div class="form-check">
@@ -131,7 +137,11 @@
               >
                 RETOUR
               </button>
-              <button class="btn btn-link text-decoration-none text-warning">
+              <button class="btn btn-link text-decoration-none"
+               [disabled]="form.invalid"
+               [class.text-secondary]="form.invalid"
+               [class.text-warning]="form.valid"
+               >
                 SAUVEGARDER LES CHANGEMENTS
               </button>
             </div>

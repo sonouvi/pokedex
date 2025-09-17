@@ -18,6 +18,7 @@ export class PokemonEdit {
   readonly pokemonId = signal(Number(this.route.snapshot.paramMap.get('id'))).asReadonly();
   readonly pokemon = signal(this.pokemonService.getPokemonById(this.pokemonId())).asReadonly();
 
+  readonly POKEMON_RULES = POKEMON_RULES;
 
   readonly form = new FormGroup({
     name: new FormControl(this.pokemon().name, [
@@ -29,10 +30,9 @@ export class PokemonEdit {
     life: new FormControl(this.pokemon().life),
     damage: new FormControl(this.pokemon().damage),
     types: new FormArray(
-      this.pokemon().types.map(type => new FormControl(type))
+      this.pokemon().types.map(type => new FormControl(type)), [Validators.required, Validators.maxLength(POKEMON_RULES.MAX_TYPES)]
     )
   });
-
 
   get pokemonTypeList(): FormArray {
     return this.form.get('types') as FormArray;
@@ -46,6 +46,10 @@ export class PokemonEdit {
     return this.form.get('life') as FormControl;
   }
 
+  get pokemonDamage(): FormControl {
+    return this.form.get('damage') as FormControl;
+  }
+
   incrementLife(){
     const newValue = this.pokemonLife.value + 1;
     this.pokemonLife.setValue(newValue);
@@ -54,6 +58,16 @@ export class PokemonEdit {
     decrementLife(){
     const newValue = this.pokemonLife.value - 1;
     this.pokemonLife.setValue(newValue);
+  }
+
+    incrementDamage(){
+    const newValue = this.pokemonDamage.value + 1;
+    this.pokemonDamage.setValue(newValue);
+  }
+
+    decrementDamage(){
+    const newValue = this.pokemonDamage.value - 1;
+    this.pokemonDamage.setValue(newValue);
   }
 
   isPokemonTypeSelected(type: string): boolean {
