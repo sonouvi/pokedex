@@ -42,3 +42,5 @@ export const POKEMON_RULES = {
   MAX_TYPES:3,
   MIN_TYPES:1
 } as const;
+
+export type PokemonList = Pokemon[];

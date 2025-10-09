@@ -4,6 +4,7 @@ import { Pokemon } from '../../pokemon.model';
 import { DatePipe } from '@angular/common';
 import { PokemonBorder } from '../../pokemon-border';
 import { RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-pokemon-list',
@@ -16,7 +17,7 @@ import { RouterLink } from '@angular/router';
 export class PokemonList {
   readonly #pokemonService = inject(PokemonService);
 
-  pokemonList = this.#pokemonService.getPokemonList();
+  pokemonList = toSignal(this.#pokemonService.getPokemonList(), { initialValue: [] });
 
   readonly searchTerm = signal('');
 
@@ -28,6 +29,8 @@ export class PokemonList {
       pokemon.name.toLowerCase().includes(searchTerm.toLowerCase().trim())
     );
   });
+
+  readonly loading = computed(()=>this.pokemonList().length === 0)
 
   size(pokemon: Pokemon) {
     if (pokemon.life <= 15) {

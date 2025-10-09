@@ -1,19 +1,20 @@
 <div class="container mt-5">
+  @if(pokemon(); as pokemon) {
   <div class="card">
     <div class="row g-0">
       <div
         class="col-md-4 d-flex align-items-center justify-content-center bg-light"
       >
         <img
-          [src]="pokemon().picture"
+          [src]="pokemon.picture"
           class="img-fluid rounded-start"
-          [alt]="pokemon().name"
+          [alt]="pokemon.name"
         />
       </div>
-      <div class="col-md-8">
+      <div class="col-md-8">          
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
           <div class="card-body">
-            <h2 class="card-title">{{ pokemon().name }}</h2>
+            <h2 class="card-title">{{ pokemon.name }}</h2>
             <table class="table">
               <tbody>
                 <tr>
@@ -22,7 +23,7 @@
                     <input
                       type="text"
                       class="form-control"
-                      [value]="pokemon().name"
+                      [value]="pokemon.name"
                       placeholder="Nom du Pokémon"
                       formControlName="name"
                       [class.is-invalid]="pokemonName.invalid"
@@ -51,16 +52,16 @@
                   <th scope="row">Points de vie</th>
                   <td>
                     <div class="input-group">
-                      <button class="btn btn-outline-secondary" (click)="decrementLife()" [disabled]="pokemonLife.value <= POKEMON_RULES.MIN_LIFE">
+                      <button type="button" class="btn btn-outline-secondary" (click)="decrementLife()" [disabled]="pokemonLife.value <= POKEMON_RULES.MIN_LIFE">
                         -
                       </button>
                       <input
                         type="number"
                         class="form-control text-center"
-                        [value]="pokemon().life"
+                        [value]="pokemon.life"
                         formControlName="life"
                       />
-                      <button class="btn btn-outline-secondary" (click)="incrementLife()" [disabled]="pokemonLife.value >= POKEMON_RULES.MAX_LIFE">
+                      <button type="button" class="btn btn-outline-secondary" (click)="incrementLife()" [disabled]="pokemonLife.value >= POKEMON_RULES.MAX_LIFE">
                         +
                       </button>
                     </div>
@@ -70,16 +71,16 @@
                   <th scope="row">Dégâts</th>
                   <td>
                     <div class="input-group">
-                      <button class="btn btn-outline-secondary" (click)="decrementDamage()" [disabled]="pokemonDamage.value <= POKEMON_RULES.MIN_DAMAGE">
+                      <button type="button" class="btn btn-outline-secondary" (click)="decrementDamage()" [disabled]="pokemonDamage.value <= POKEMON_RULES.MIN_DAMAGE">
                         -
                       </button>
                       <input
                         type="number"
                         class="form-control text-center"
-                        [value]="pokemon().damage"
+                        [value]="pokemon.damage"
                         formControlName="damage"
                       />
-                      <button class="btn btn-outline-secondary" (click)="incrementDamage()" [disabled]="pokemonDamage.value >= POKEMON_RULES.MAX_DAMAGE">
+                      <button type="button" class="btn btn-outline-secondary" (click)="incrementDamage()" [disabled]="pokemonDamage.value >= POKEMON_RULES.MAX_DAMAGE">
                         +
                       </button>
                     </div>
@@ -133,11 +134,11 @@
             <div class="d-flex justify-content-between mt-4">
               <button
                 class="btn btn-link text-decoration-none text-warning"
-                [routerLink]="['/pokemon', pokemon().id]"
+                [routerLink]="['/pokemon', pokemon.id]"
               >
                 RETOUR
               </button>
-              <button class="btn btn-link text-decoration-none"
+              <button class="btn btn-link text-decoration-none" type="submit"
                [disabled]="form.invalid"
                [class.text-secondary]="form.invalid"
                [class.text-warning]="form.valid"
@@ -150,6 +151,14 @@
       </div>
     </div>
   </div>
+}
+  @else {
+        <div class="d-flex justify-content-center">
+          <div class="spinner-border text-success" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      }
 </div>
 
 
