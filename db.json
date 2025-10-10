@@ -13,19 +13,6 @@
       "created": "2024-08-16T00:00:00Z"
     },
     {
-      "name": "Salamèche",
-      "life": 30,
-      "damage": 10,
-      "types": [
-        "Normal",
-        "Plante",
-        "Poison"
-      ],
-      "id": 2,
-      "picture": "https://assets.pokemon.com/assets/cms2/img/pokedex/detail/004.png",
-      "created": "2024-08-16T00:00:00Z"
-    },
-    {
       "id": 3,
       "name": "Carapuce",
       "life": 24,
